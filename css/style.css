@@ -1,0 +1,301 @@
+
+body{
+    background-color: #efe4df;
+    font-family: Arial, sans-serif;
+    padding: 0px;
+    margin: 0;
+}
+
+#logo{
+    img{
+        width: 70px;
+    }
+    display: flex;
+    align-items: center;
+    h1{
+    color: #ffffff;
+    text-shadow: 0 0 7px #d62a4f;
+    }
+}
+
+#logo-img:hover{
+    transform: rotate(360deg);
+    transition: transform 1s ease;
+}
+
+header{
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px;
+    background: #F6F3C8;
+    background: linear-gradient(90deg, rgba(246, 243, 200, 1) 42%, rgba(245, 171, 164, 1) 57%);
+    box-shadow: 0 0 5px #d62a4f;
+    transition: ease-out 0.4s;
+    &:hover{
+        box-shadow: 0 0 10px #d62a4f;
+    }
+}
+
+header nav ul {
+    display: flex;
+    gap: 20px;
+    list-style: none; 
+    margin-right: 15px;
+}
+
+header nav ul li a {
+    color: #ffffff; 
+    text-decoration: none; 
+    font-weight: bold;
+}
+
+header nav ul li a:hover {
+    text-decoration: underline; 
+    color: #d62a4f; 
+}
+
+#header-main{
+    text-align: center;
+    h2{
+        color: #ffffff;
+        text-shadow: 0 0 7px #d62a4f;
+        font-size: 55px;
+    }
+    p{
+        color: #ffffff;
+        text-shadow: 0 0 7px #d62a4f;
+
+    }
+}
+
+#proximos-eventos{
+    background-color: #f8f4ee;
+    text-align: center;
+    border-radius: 20px;
+    width: 1200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+    h3{
+        color: #d62a4f;
+        font-size: 55px;
+        text-shadow: 0 0 5px #d62a4f;
+    }
+    p{
+        color: #000000;
+        text-shadow: 0 0 3px #d62a4f;
+        text-align: left;
+        margin-left: 10px;
+    }
+}
+
+.evento{
+    border: #d62a4f solid 2px;
+    width: 1000px;
+    margin: 20px;
+    margin-bottom: 10px;
+    border-radius: 20px;
+    display: flex;
+    &:hover{
+        background-color: #F5ABA4;
+        transition: ease-out 0.2s;
+        h4, p{
+            color: #ffffff !important;
+            text-shadow: 0 0 7px #d62a4f;
+        } 
+    }
+    img{
+        width: 250px;
+        border-radius: 10px;
+        margin-left: 30px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    h4{
+        font-size: 40px;
+        margin-left: 10px;
+        color: #d62a4f;
+    }
+   
+}
+
+footer{
+    text-align: center;
+    color: #ffffff;
+    text-shadow: 0 0 7px #d62a4f;
+}
+
+section{
+    align-items: center;
+    background-color: #f5aba45e;
+    text-align: center;
+    border: 2px solid #d62a4f;
+    margin: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    width: 700px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+    p{
+    color: #ffffff;
+    text-shadow: 0 0 7px #d62a4f;
+    }
+    h2{
+        color: #d62a4f;
+    }
+    form{
+        display: flex;
+        flex-direction: column;
+    }
+    input[        type="text"    ]{
+        padding: 5px;
+        border: 2px solid #d62a4f;
+        border-radius: 10px;
+        width: 100%;
+        margin: 5px;
+        align-self: center;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        &:active{
+        transform: scale(1.02);}
+        &:focus{
+        transform: scale(1.02);
+        box-shadow: 0 0 7px #d62a4f;
+        outline: none;}
+    }
+    input[        type="email"    ]{
+        padding: 5px;
+        border: 2px solid #d62a4f;
+        border-radius: 10px;
+        width: 100%;
+        margin: 5px;
+        align-self: center;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        &:active{
+        transform: scale(1.02);}
+        &:focus{
+        transform: scale(1.02);
+        box-shadow: 0 0 7px #d62a4f;
+        outline: none;}
+    }
+     input[        type="password"    ]{
+        padding: 5px;
+        border: 2px solid #d62a4f;
+        border-radius: 10px;
+        width: 100%;
+        margin: 5px;
+        align-self: center;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        &:active{
+        transform: scale(1.02);}
+        &:focus{
+        transform: scale(1.02);
+        box-shadow: 0 0 7px #d62a4f;
+        outline: none;}
+    }
+     input[        type="tel"    ]{
+        padding: 5px;
+        border: 2px solid #d62a4f;
+        border-radius: 10px;
+        width: 100%;
+        margin: 5px;
+        align-self: center;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        &:active{
+        transform: scale(1.02);}
+        &:focus{
+        transform: scale(1.02);
+        box-shadow: 0 0 7px #d62a4f;
+        outline: none;}
+    }
+     input[        type="date"    ]{
+        padding: 5px;
+        border: 2px solid #d62a4f;
+        border-radius: 10px;
+        width: 100%;
+        margin: 5px;
+        align-self: center;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        &:active{
+        transform: scale(1.02);}
+        &:focus{
+        transform: scale(1.02);
+        box-shadow: 0 0 7px #d62a4f;
+        outline: none;}
+    }
+    textarea
+    {
+        padding: 5px;
+        border: 2px solid #d62a4f;
+        border-radius: 10px;
+        width: 100%;
+        margin: 5px;
+        align-self: center;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        &:focus{
+        transform: scale(1.02);
+        box-shadow: 0 0 7px #d62a4f;
+        outline: none;}
+    }
+}
+
+button[type="submit"]{
+    border: 2px solid #d62a4f;
+    align-self: center;
+    width: 40%;
+    padding: 2px;
+    border-radius: 10px;
+    margin-top: 5px;
+    transition: ease-out 0.2s;
+    color: #ffffff;
+    text-shadow: 0 0 7px #d62a4f;
+}
+
+button[type="submit"]:hover{
+    background-color: #F5ABA4;
+    color: #000000;
+}
+
+strong{
+   color: #ffffff;
+    text-shadow: 0 0 7px #d62a4f; 
+}
+
+label{
+    color: #ffffff;
+    text-shadow: 0 0 7px #d62a4f;
+}
+
+button[type="reset"]{
+    border: 2px solid #d62a4f;
+    align-self: center;
+    width: 40%;
+    padding: 2px;
+    border-radius: 10px;
+    margin-top: 5px;
+    transition: ease-out 0.2s;
+    color: #ffffff;
+    text-shadow: 0 0 7px #d62a4f;
+}
+
+button[type="reset"]:hover{
+    background-color: #F5ABA4;
+    color: #000000;
+}
+
+strong{
+   color: #ffffff;
+    text-shadow: 0 0 7px #d62a4f; 
+}
+
+label{
+    color: #ffffff;
+    text-shadow: 0 0 7px #d62a4f;
+}
+
