@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senha Válida</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="form-group">
+        <label for="senha" class="titulo-campo">Senha:</label>
+        <div id="aviso-senha" class="aviso-senha">A senha deve conter 8 dígitos</div>
+        <div class="input-container">
+            <input type="password" id="senha" class="input-senha" value="">
+            <button type="button" id="btn-senha">Mostrar/Ocultar</button>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="checkbox-container">
+            <input type="checkbox" id="chk-estudante">
+            Sou estudante
+        </label>
+
+        <div id="secao-estudante" class="secao-oculta">
+            <div class="grid-campos">
+                <div class="campo-linha">
+                    <label for="curso">Curso:</label>
+                    <input type="text" id="curso">
+                </div>
+                
+                <div class="campo-linha">
+                    <label for="instituicao">Instituição:</label>
+                    <input type="text" id="instituicao">
+                </div>
+
+                <div class="campo-linha">
+                    <label>Período:</label>
+                    <div class="periodo-container">
+                        <input type="date" id="data-inicio">
+                        <span>a</span>
+                        <input type="date" id="data-fim">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const campoSenha = document.getElementById('senha');
+        const btnSenha = document.getElementById('btn-senha');
+        const avisoSenha = document.getElementById('aviso-senha');
+        const chkEstudante = document.getElementById('chk-estudante');
+        const secaoEstudante = document.getElementById('secao-estudante');
+
+        btnSenha.addEventListener('click', () => {
+            if (campoSenha.type === 'password') {
+                campoSenha.type = 'text';
+            } else {
+                campoSenha.type = 'password';
+            }
+        });
+
+        function validarSenha() {
+            if (campoSenha.value.length < 8) {
+                campoSenha.classList.remove('valido');
+                avisoSenha.classList.remove('valido');
+                
+                campoSenha.classList.add('invalido');
+                avisoSenha.classList.add('erro');
+                avisoSenha.innerText = "A senha deve conter 8 dígitos";
+            } else {
+                campoSenha.classList.remove('invalido');
+                avisoSenha.classList.remove('erro');
+                
+                campoSenha.classList.add('valido');
+                avisoSenha.classList.add('valido');
+                avisoSenha.innerText = "Senha Válida!";
+            }
+        }
+
+        validarSenha();
+        campoSenha.addEventListener('input', validarSenha);
+
+        chkEstudante.addEventListener('change', () => {
+            if (chkEstudante.checked) {
+                secaoEstudante.classList.add('visivel');
+            } else {
+                secaoEstudante.classList.remove('visivel');
+            }
+        });
+    </script>
+
+</body>
+</html>
