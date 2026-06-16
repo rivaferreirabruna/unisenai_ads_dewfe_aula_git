@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/css/style.css">
-
     <title>Cadastro</title>
 </head>
 <body>
@@ -27,35 +26,42 @@
     <main>
         <section>
             <h2>Formulário de Cadastro</h2>
-            <form>
+            <form id="form-cadastro">
                 <div>
                     <label for="nome">Nome:</label>
-                    <input type="text" id="nome" name="nome" required>
+                    <input type="text" id="nome" name="nome" placeholder="Nome" required>
+                    <span class="mensagem-ajuda"></span>
                 </div>
 
                 <div>
                     <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" id="email" name="email" placeholder="@gmail.com" required>
+                    <span class="mensagem-ajuda"></span>
                 </div>
 
                 <div>
                     <label for="senha">Senha:</label>
-                    <input type="password" id="senha" name="senha" required>
+                        <input type="password" id="senha" name="senha" placeholder="Deve conter 8 digítos" required minlength="8">
+                    </div>
+                    <span id="aviso-senha" class="mensagem-ajuda"></span>
                 </div>
 
                 <div>
                     <label for="confirmar-senha">Confirmar Senha:</label>
-                    <input type="password" id="confirmar-senha" name="confirmar-senha" required>
+                    <input type="password" id="confirmar-senha" name="confirmar-senha" placeholder="Deve conter 8 digítos" required>
+                    <span class="mensagem-ajuda"></span>
                 </div>
 
                 <div>
                     <label for="telefone">Telefone:</label>
-                    <input type="tel" id="telefone" name="telefone">
+                    <input type="tel" id="telefone" placeholder="(14) 123456789" name="telefone">
+                    <span class="mensagem-ajuda"></span>
                 </div>
 
                 <div>
                     <label for="data-nascimento">Data de Nascimento:</label>
                     <input type="date" id="data-nascimento" name="data-nascimento">
+                    <span class="mensagem-ajuda"></span>
                 </div>
 
                 <div>
@@ -63,17 +69,108 @@
                         <input type="checkbox" name="termos" required>
                         Concordo com os termos e condições
                     </label>
+                    <span class="mensagem-ajuda"></span>
                 </div>
 
                 <button type="submit">Cadastrar</button>
                 <button type="reset">Limpar</button>
             </form>
         </section>
-        
     </main>
 
     <footer>
         <p>&copy; 2026 Runners Area. Todos os direitos reservados.</p>
     </footer>
+
+    <script>
+        const campoSenha = document.getElementById('senha');
+        const campoConfirmarSenha = document.getElementById('confirmar-senha');
+        const btnSenha = document.getElementById('btn-senha');
+        const chkEstudante = document.getElementById('chk-estudante');
+        const secaoEstudante = document.getElementById('secao-estudante');
+        
+        const formulario = document.getElementById('form-cadastro');
+        const campos = formulario.querySelectorAll('input[name]');
+
+        btnSenha.addEventListener('click', () => {
+            if (campoSenha.type === 'password') {
+                campoSenha.type = 'text';
+            } else {
+                campoSenha.type = 'password';
+            }
+        });
+
+        chkEstudante.addEventListener('change', () => {
+            if (chkEstudante.checked) {
+                secaoEstudante.classList.add('visivel');
+                secaoEstudante.classList.remove('secao-oculta');
+            } else {
+                secaoEstudante.classList.remove('visivel');
+                secaoEstudante.classList.add('secao-oculta');
+            }
+        });
+
+        function validarCampo(campo) {
+            let divPai = campo.closest('div');
+            let mensagemErro = divPai.querySelector('.mensagem-ajuda');
+
+            if (!mensagemErro) return; 
+
+            if (campo.id === 'senha') {
+                if (campo.value.length < 8) {
+                    campo.setCustomValidity("A senha deve conter pelo menos 8 dígitos");
+                } else {
+                    campo.setCustomValidity(""); 
+                }
+            }
+
+            if (campo.id === 'confirmar-senha') {
+                if (campo.value !== campoSenha.value) {
+                    campo.setCustomValidity("As senhas não coincidem");
+                } else {
+                    campo.setCustomValidity("");
+                }
+            }
+
+            if (!campo.checkValidity()) {
+                campo.classList.remove('valido-input');
+                campo.classList.add('invalido-input');
+                
+                mensagemErro.classList.remove('valido');
+                mensagemErro.classList.add('erro');
+                
+                mensagemErro.innerText = campo.validationMessage;
+            } else {
+                if (campo.value === "" && !campo.hasAttribute('required')) {
+                    campo.classList.remove('valido-input', 'invalido-input');
+                    mensagemErro.innerText = "";
+                    return;
+                }
+
+                campo.classList.remove('invalido-input');
+                campo.classList.add('valido-input');
+                
+                mensagemErro.classList.remove('erro');
+                mensagemErro.classList.add('valido');
+                mensagemErro.innerText = "Campo válido!";
+            }
+        }
+
+        campos.forEach(campo => {
+            campo.addEventListener('input', () => {
+                validarCampo(campo);
+                if (campo.id === 'senha' && campoConfirmarSenha.value !== "") {
+                    validarCampo(campoConfirmarSenha);
+                }
+            });
+        });
+        formulario.addEventListener('submit', (e) => {
+            campos.forEach(campo => validarCampo(campo));
+            if (!formulario.checkValidity()) {
+                e.preventDefault(); 
+            }
+        });
+    </script>
+
 </body>
 </html>
